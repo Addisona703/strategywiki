@@ -34,11 +34,12 @@
 | Spring Boot | 3.x | 后端主框架 |
 | Spring Web | 3.x | REST API |
 | Spring Validation | 3.x | 参数校验 |
-| Spring AI 或 LangChain4j | 待定 | 大模型调用、Embedding、RAG |
+| LangChain4j | 最新稳定版 | 大模型调用、Embedding、RAG 编排 |
 | PostgreSQL | 16+ | 业务数据库 |
 | pgvector | 与 PostgreSQL 匹配 | 向量存储和相似度检索 |
 | Flyway | 10+ | 数据库 Migration |
 | Lombok | 最新稳定版 | 简化实体和 DTO |
+| Hutool | 最新稳定版 | 常用工具类、文本处理、集合处理、摘要计算等 |
 | Jackson | Spring Boot 内置 | JSON 序列化 |
 | Knife4j / springdoc-openapi | 可选 | 接口文档 |
 
@@ -49,6 +50,7 @@
 | Vue 3 | 前端框架 |
 | Vite | 构建工具 |
 | Element Plus | UI 组件库 |
+| Tailwind CSS | 原子化样式与页面布局辅助 |
 | Axios | HTTP 请求 |
 | EventSource | SSE 流式响应 |
 | markdown-it | Markdown 渲染，可选 |
@@ -64,27 +66,25 @@
 
 ## 2.4 AI 模型选择
 
-第一版建议支持一种模型即可，代码上预留切换空间。
+第一版建议优先支持 DashScope 和 DeepSeek，代码上通过配置和适配层保留后续切换空间。
 
 可选方案：
 
 | 模型来源 | 优点 | 缺点 |
 |---|---|---|
-| 通义千问 DashScope | 国内环境友好，Spring AI 示例多 | 需要 API Key |
-| DeepSeek | 成本较低，中文效果较好 | 需要适配 OpenAI 兼容接口 |
+| DashScope / 通义千问 | 国内环境友好，中文能力稳定，支持 Chat 与 Embedding | 需要 API Key |
+| DeepSeek | 成本较低，中文效果较好，OpenAI 兼容接口接入方便 | 需要 API Key，Embedding 通常需要搭配其他模型 |
 | OpenAI | 生态成熟，效果稳定 | 成本和网络环境可能有门槛 |
 | Ollama 本地模型 | 无 API 成本，本地可运行 | 机器性能要求高，回答质量不稳定 |
 
 第一版推荐：
 
 ```text
-Chat Model：通义千问 或 DeepSeek
-Embedding Model：通义 / OpenAI / BGE 任选一种
+Chat Model：优先 DashScope / 通义千问；可切换 DeepSeek
+Embedding Model：优先 DashScope Embedding；后续可切换 OpenAI / BGE
 ```
 
-如果选择 Spring AI，建议优先接 DashScope 或 OpenAI 兼容模型。
-
-如果选择 LangChain4j，建议优先接 OpenAI 兼容模型或 DashScope。
+LangChain4j 作为第一版 AI 集成框架。业务模块不直接依赖模型厂商 SDK，而是通过 Chat Model、Embedding Model 适配层接入 DashScope、DeepSeek 或后续其他模型。
 
 ## 3. 总体架构
 

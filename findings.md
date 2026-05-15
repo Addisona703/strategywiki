@@ -19,3 +19,10 @@
 - Memory rule: complete business history belongs in `chat_session` / `chat_message`; model context memory can be implemented through a bounded DB-backed history window or LangChain4j `ChatMemory` / `ChatMemoryStore`, but must not replace complete history persistence.
 - Configuration rule: LangChain4j usage must be visible in `application.yml` and bound property classes, not only in code or task plan text. Provider config should name the LangChain4j model class path where practical.
 - Rollback note: user requested returning to the pre-LangChain4j implementation state. Active backend AI provider code is again the hand-written HTTP adapter path (`OpenAiCompatibleChatModelClient`, `DashScopeChatModelClient`, `DeepSeekChatModelClient`, `DashScopeEmbeddingModelClient`), and LangChain4j-specific config fields were removed from active YAML/property classes.
+
+## 2026-05-15 Task 6
+
+- `strategy_rule.conditions_json` currently supports these MVP condition keys: `game`, `civilization`, `goal`, `neighbor`, `neighborThreat`, `terrains`, `weaknesses`, `minTurn`, `maxTurn`, `minCityCount`, and `maxCityCount`.
+- List conditions such as `terrains` and `weaknesses` match by overlap, while scalar conditions match by normalized exact text.
+- Situation analysis creates a dedicated chat session with a generated `chat_` id and stores both the user situation summary and assistant answer in the existing chat message tables.
+- The structured `priorities`, `techSuggestions`, `citySuggestions`, `militarySuggestions`, and `risks` fields are assembled from matched rule actions; the full natural-language analysis remains in `answer`.

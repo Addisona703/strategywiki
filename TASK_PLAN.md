@@ -111,26 +111,26 @@
 
 ## 6. 内置策略规则与局势分析
 
-- [ ] 实现规则模块
-  - [ ] 读取启用的策略规则
-  - [ ] 解析 `conditions_json`
-  - [ ] 匹配局势参数
-  - [ ] 按优先级排序
-  - [ ] 限制进入 Prompt 的规则数量
-- [ ] 实现局势分析 DTO
-  - [ ] `SituationAnalyzeRequest`
-  - [ ] `SituationAnalyzeResponse`
-  - [ ] `MatchedRuleInfo`
-- [ ] 实现局势分析流程
-  - [ ] 参数标准化
-  - [ ] 规则匹配
-  - [ ] 局势检索 query 生成
-  - [ ] RAG 检索
-  - [ ] 局势分析 Prompt 组装
-  - [ ] 调用 Chat Model
-- [ ] 实现 `POST /api/situation/analyze`
-- [ ] 返回局势判断、行动建议、风险提醒、命中规则和引用来源
-- [ ] 记录局势分析日志
+- [x] 实现规则模块
+  - [x] 读取启用的策略规则
+  - [x] 解析 `conditions_json`
+  - [x] 匹配局势参数
+  - [x] 按优先级排序
+  - [x] 限制进入 Prompt 的规则数量
+- [x] 实现局势分析 DTO
+  - [x] `SituationAnalyzeRequest`
+  - [x] `SituationAnalyzeResponse`
+  - [x] `MatchedRuleInfo`
+- [x] 实现局势分析流程
+  - [x] 参数标准化
+  - [x] 规则匹配
+  - [x] 局势检索 query 生成
+  - [x] RAG 检索
+  - [x] 局势分析 Prompt 组装
+  - [x] 调用 Chat Model
+- [x] 实现 `POST /api/situation/analyze`
+- [x] 返回局势判断、行动建议、风险提醒、命中规则和引用来源
+- [x] 记录局势分析日志
 
 ## 7. 反馈与日志
 

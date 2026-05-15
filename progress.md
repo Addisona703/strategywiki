@@ -41,3 +41,14 @@
 - Rolled back the LangChain4j-backed provider changes: restored hand-written HTTP AI provider adapters, removed LangChain4j-backed adapter classes, removed LangChain4j-specific framework/memory/streaming/model-class YAML fields, restored property classes and tests, and removed the recent-message LangChain4j message conversion window from chat.
 - Updated `TASK_PLAN.md` back to the prior non-LangChain4j-explicit task wording.
 - Verification after rollback: `mvn test` completed successfully with 5 tests passing.
+
+## 2026-05-15 Task 6
+
+- Started Task 6: built-in strategy rules and situation analysis.
+- Added `rule` module with `StrategyRuleEntity`, `StrategyRuleMapper`, `SituationFacts`, `MatchedRule`, and `StrategyRuleMatcher`.
+- Rule matching now reads enabled `situation_analysis` rules, parses `conditions_json` and `actions_json`, matches string, list-overlap, turn, and city-count conditions, preserves priority ordering from SQL, and limits matched rules with `strategywiki.rag.max-rules`.
+- Added `situation` module DTOs, request normalization, retrieval query generation, prompt construction, response assembly, service orchestration, and `POST /api/situation/analyze`.
+- Situation analysis flow now performs normalization -> rule matching -> RAG retrieval -> prompt assembly -> Chat Model call -> structured response with summary, recommendations, risks, matched rules, and sources.
+- Extended retrieval logging so situation analysis records matched rules, retrieved chunks, token usage when provided, and latency.
+- Added unit tests for strategy rule matching and situation prompt construction.
+- Verification: `mvn test` completed successfully with 8 tests passing.

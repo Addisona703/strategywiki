@@ -10,7 +10,8 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @MapperScan({
         "com.strategywiki.copilot.knowledge.mapper",
         "com.strategywiki.copilot.chat.mapper",
-        "com.strategywiki.copilot.log.mapper"
+        "com.strategywiki.copilot.log.mapper",
+        "com.strategywiki.copilot.rule.mapper"
 })
 public class StrategyWikiApplication {
 

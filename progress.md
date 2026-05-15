@@ -52,3 +52,13 @@
 - Extended retrieval logging so situation analysis records matched rules, retrieved chunks, token usage when provided, and latency.
 - Added unit tests for strategy rule matching and situation prompt construction.
 - Verification: `mvn test` completed successfully with 8 tests passing.
+
+## 2026-05-15 Task 7
+
+- Started Task 7: feedback and logs.
+- Confirmed retrieval logs already cover Task 7 fields through Task 5 and Task 6: query, matched rules, retrieved chunks, latency, and token usage when providers return token counts.
+- Added `feedback` module with `UserFeedbackEntity`, `UserFeedbackMapper`, `FeedbackRequest`, `FeedbackResponse`, `FeedbackService`, and `FeedbackController`.
+- Implemented `POST /api/feedback` with `like` / `dislike` ratings, optional comments, assistant-message validation, and reuse of the existing `user_feedback` table.
+- Added feedback service tests for success, missing message, and rejecting feedback on user messages.
+- Added feedback DTO validation tests for allowed ratings, invalid ratings, long comments, and missing message id.
+- Verification: `mvn test` completed successfully with 14 tests passing.

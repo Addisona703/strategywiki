@@ -134,17 +134,17 @@
 
 ## 7. 反馈与日志
 
-- [ ] 实现检索日志记录
-  - [ ] query
-  - [ ] matched rules
-  - [ ] retrieved chunks
-  - [ ] latency
-  - [ ] token usage
-- [ ] 实现用户反馈模块
-  - [ ] `POST /api/feedback`
-  - [ ] 点赞
-  - [ ] 点踩
-  - [ ] 反馈备注
+- [x] 实现检索日志记录
+  - [x] query
+  - [x] matched rules
+  - [x] retrieved chunks
+  - [x] latency
+  - [x] token usage
+- [x] 实现用户反馈模块
+  - [x] `POST /api/feedback`
+  - [x] 点赞
+  - [x] 点踩
+  - [x] 反馈备注
 
 ## 8. 前端工程
 

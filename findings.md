@@ -26,3 +26,9 @@
 - List conditions such as `terrains` and `weaknesses` match by overlap, while scalar conditions match by normalized exact text.
 - Situation analysis creates a dedicated chat session with a generated `chat_` id and stores both the user situation summary and assistant answer in the existing chat message tables.
 - The structured `priorities`, `techSuggestions`, `citySuggestions`, `militarySuggestions`, and `risks` fields are assembled from matched rule actions; the full natural-language analysis remains in `answer`.
+
+## 2026-05-15 Task 7
+
+- Feedback is intentionally tied to `chat_message.id`; the service only accepts feedback for persisted `assistant` messages.
+- `FeedbackRequest.rating` currently accepts only `like` and `dislike`, matching the MVP scope in the task plan.
+- Retrieval log support now spans both smart Q&A and situation analysis. Smart Q&A writes empty matched rules; situation analysis writes matched rule snapshots plus retrieved chunk snapshots.

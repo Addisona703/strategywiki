@@ -11,7 +11,8 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
         "com.strategywiki.copilot.knowledge.mapper",
         "com.strategywiki.copilot.chat.mapper",
         "com.strategywiki.copilot.log.mapper",
-        "com.strategywiki.copilot.rule.mapper"
+        "com.strategywiki.copilot.rule.mapper",
+        "com.strategywiki.copilot.feedback.mapper"
 })
 public class StrategyWikiApplication {
 

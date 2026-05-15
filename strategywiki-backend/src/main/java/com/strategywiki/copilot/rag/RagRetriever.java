@@ -40,6 +40,7 @@ public class RagRetriever {
     public RagSearchResponse search(String query) {
         EmbeddingResult embedding = embeddingModelClient.embed(query);
         List<Double> queryVector = embedding.vector();
+        validateEmbeddingDimensions(queryVector, embedding.model());
         List<RetrievedChunk> chunks = chunkMapper.searchByVector(
                 vectorLiteralFormatter.format(queryVector),
                 ragProperties.topK()
@@ -52,5 +53,14 @@ public class RagRetriever {
                 sourceFormatter.toPromptContext(trimmedChunks),
                 new AiModelInfo(embedding.provider(), embedding.model())
         );
+    }
+
+    private void validateEmbeddingDimensions(List<Double> embedding, String model) {
+        if (embedding.size() != ragProperties.embeddingDimensions()) {
+            throw new IllegalStateException(
+                    "Embedding vector dimension mismatch for model %s: expected %d but got %d"
+                            .formatted(model, ragProperties.embeddingDimensions(), embedding.size())
+            );
+        }
     }
 }

@@ -76,3 +76,23 @@
 - Verification: `npm.cmd run build` completed successfully. Vite reported large chunk warnings from Element Plus, but the build succeeded.
 - Verification: started Vite through a persistent Node process and confirmed `http://127.0.0.1:5173` returns HTTP 200.
 - Browser plugin note: the in-app browser runtime setup timed out twice while initializing, so visual browser verification could not be completed in this session.
+
+## 2026-05-15 Task 9
+
+- Started Task 9: testing and verification.
+- Added DTO validation tests for `ChatRequest` and `SituationAnalyzeRequest`.
+- Added `BackendIntegrationTest` behind the `STRATEGYWIKI_RUN_INTEGRATION_TESTS=true` gate. The integration test covers Flyway migration validation, built-in document ingestion, vector retrieval, smart Q&A persistence/logging, and situation analysis rule/source/logging behavior with mocked AI clients.
+- Added `application-integration.yml` so integration tests can use explicit test database settings while keeping normal unit tests lightweight.
+- Added error logging in `GlobalExceptionHandler` so backend 500s produce stack traces during manual verification.
+- Verification: `mvn test` completed successfully with 24 tests run, 0 failures, 0 errors, and 4 integration tests skipped by default.
+- Verification: `STRATEGYWIKI_RUN_INTEGRATION_TESTS=true mvn test "-Dtest=com.strategywiki.copilot.integration.BackendIntegrationTest"` completed successfully with 4 integration tests passing.
+- Manual smoke issue: `/api/knowledge/ingest` returned 500 when using the real DashScope embedding model. Root cause was `text-embedding-v3` returning 1024-dimensional vectors while `wiki_chunk.embedding` was originally `VECTOR(1536)`.
+- Fixed the embedding dimension mismatch with `V5__align_dashscope_embedding_dimensions.sql`, defaulted `strategywiki.rag.embedding-dimensions` to 1024, and added explicit embedding dimension validation before insert/search.
+- Verification after fix: real `/api/knowledge/ingest` completed successfully with 5 documents and 15 chunks.
+- Manual smart Q&A smoke tests all returned `code=0`, assistant message ids, and 5 sources each for:
+  - `我是文明新手，这个游戏怎么玩？`
+  - `德国适合走科技胜利吗？`
+  - `山脉对学院有什么帮助？`
+  - `前期怎么防阿兹特克？`
+- Manual situation analysis smoke test returned `code=0`, an assistant message id, 5 matched rules, and 5 sources for `德国，科技胜利，45 回合，4 城，山脉和丘陵，邻居阿兹特克，威胁高。`
+- Updated `TASK_PLAN.md` to mark Task 9 complete.

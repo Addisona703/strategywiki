@@ -2,6 +2,8 @@ package com.strategywiki.copilot.knowledge;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.strategywiki.copilot.ai.EmbeddingModelClient;
+import com.strategywiki.copilot.ai.model.EmbeddingResult;
+import com.strategywiki.copilot.common.properties.RagProperties;
 import com.strategywiki.copilot.knowledge.entity.WikiChunkEntity;
 import com.strategywiki.copilot.knowledge.entity.WikiDocumentEntity;
 import com.strategywiki.copilot.knowledge.mapper.WikiChunkMapper;
@@ -24,6 +26,7 @@ public class KnowledgeIngestionService {
     private final WikiDocumentMapper documentMapper;
     private final WikiChunkMapper chunkMapper;
     private final VectorLiteralFormatter vectorLiteralFormatter;
+    private final RagProperties ragProperties;
 
     public KnowledgeIngestionService(
             MarkdownDocumentLoader documentLoader,
@@ -32,7 +35,8 @@ public class KnowledgeIngestionService {
             EmbeddingModelClient embeddingModelClient,
             WikiDocumentMapper documentMapper,
             WikiChunkMapper chunkMapper,
-            VectorLiteralFormatter vectorLiteralFormatter
+            VectorLiteralFormatter vectorLiteralFormatter,
+            RagProperties ragProperties
     ) {
         this.documentLoader = documentLoader;
         this.textCleaner = textCleaner;
@@ -41,6 +45,7 @@ public class KnowledgeIngestionService {
         this.documentMapper = documentMapper;
         this.chunkMapper = chunkMapper;
         this.vectorLiteralFormatter = vectorLiteralFormatter;
+        this.ragProperties = ragProperties;
     }
 
     @Transactional
@@ -57,7 +62,9 @@ public class KnowledgeIngestionService {
             chunkMapper.deleteByDocumentId(documentId);
             List<DocumentChunkDraft> chunks = documentSplitter.split(document.title(), cleanContent);
             for (DocumentChunkDraft chunk : chunks) {
-                List<Double> embedding = embeddingModelClient.embed(chunk.content()).vector();
+                EmbeddingResult embeddingResult = embeddingModelClient.embed(chunk.content());
+                List<Double> embedding = embeddingResult.vector();
+                validateEmbeddingDimensions(embedding, embeddingResult.model());
                 WikiChunkEntity entity = new WikiChunkEntity();
                 entity.setDocumentId(documentId);
                 entity.setChunkIndex(chunk.chunkIndex());
@@ -73,6 +80,15 @@ public class KnowledgeIngestionService {
             }
         }
         return new IngestionResult(documents.size(), chunkCount);
+    }
+
+    private void validateEmbeddingDimensions(List<Double> embedding, String model) {
+        if (embedding.size() != ragProperties.embeddingDimensions()) {
+            throw new IllegalStateException(
+                    "Embedding vector dimension mismatch for model %s: expected %d but got %d"
+                            .formatted(model, ragProperties.embeddingDimensions(), embedding.size())
+            );
+        }
     }
 
     private long upsertDocument(KnowledgeDocument document) {

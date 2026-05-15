@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:${DB_URL:jdbc:postgresql://localhost:5432/strategywiki}}
+    username: ${TEST_DB_USERNAME:${DB_USERNAME:postgres}}
+    password: ${TEST_DB_PASSWORD:${DB_PASSWORD:123456}}
+
+strategywiki:
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:integration-test}

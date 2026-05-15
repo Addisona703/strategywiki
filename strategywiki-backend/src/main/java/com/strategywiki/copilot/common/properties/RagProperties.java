@@ -20,6 +20,6 @@ public record RagProperties(
         maxRules = maxRules == null ? 5 : maxRules;
         maxHistoryMessages = maxHistoryMessages == null ? 4 : maxHistoryMessages;
         answerMaxTokens = answerMaxTokens == null ? 1200 : answerMaxTokens;
-        embeddingDimensions = embeddingDimensions == null ? 1536 : embeddingDimensions;
+        embeddingDimensions = embeddingDimensions == null ? 1024 : embeddingDimensions;
     }
 }

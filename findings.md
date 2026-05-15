@@ -39,3 +39,10 @@
 - `GET /api/chat/stream` emits `meta`, `answer`, `sources`, and `done`; the frontend SSE client maps those events into chat state.
 - The frontend uses `/api` as a Vite proxy target to `http://127.0.0.1:8080`, so local backend and frontend can run without hardcoded browser-facing backend URLs.
 - The home page uses `public/strategy-map.png`, copied from the existing repository image asset.
+
+## 2026-05-15 Task 9
+
+- Real DashScope `text-embedding-v3` calls returned 1024-dimensional vectors in the current environment.
+- The original `wiki_chunk.embedding VECTOR(1536)` schema caused real ingestion to fail with pgvector error `expected 1536 dimensions, not 1024`.
+- Existing Flyway migrations must not be edited after they have been applied. The initial attempted V1 edit caused checksum mismatch; the correct fix is a new V5 migration that clears stale embeddings, alters the column to `VECTOR(1024)`, and rebuilds the HNSW index.
+- Integration tests should keep using mocked AI clients for deterministic automation. Real provider calls are better covered by explicit manual smoke tests because they depend on network, credentials, model availability, and provider behavior.

@@ -32,3 +32,10 @@
 - Feedback is intentionally tied to `chat_message.id`; the service only accepts feedback for persisted `assistant` messages.
 - `FeedbackRequest.rating` currently accepts only `like` and `dislike`, matching the MVP scope in the task plan.
 - Retrieval log support now spans both smart Q&A and situation analysis. Smart Q&A writes empty matched rules; situation analysis writes matched rule snapshots plus retrieved chunk snapshots.
+
+## 2026-05-15 Task 8
+
+- Frontend API wrappers assume the backend unified response shape `{ code, message, data }` and unwrap `data` in an Axios response interceptor.
+- `GET /api/chat/stream` emits `meta`, `answer`, `sources`, and `done`; the frontend SSE client maps those events into chat state.
+- The frontend uses `/api` as a Vite proxy target to `http://127.0.0.1:8080`, so local backend and frontend can run without hardcoded browser-facing backend URLs.
+- The home page uses `public/strategy-map.png`, copied from the existing repository image asset.

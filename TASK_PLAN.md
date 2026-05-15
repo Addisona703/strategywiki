@@ -148,32 +148,32 @@
 
 ## 8. 前端工程
 
-- [ ] 创建 `strategywiki-frontend` Vue 3 工程
-  - [ ] Vite
-  - [ ] Element Plus
-  - [ ] Tailwind CSS
-  - [ ] Axios
-  - [ ] markdown-it
-- [ ] 实现前端基础结构
-  - [ ] 路由
-  - [ ] API 封装
-  - [ ] SSE 客户端封装
-  - [ ] 全局样式
-- [ ] 实现首页
-  - [ ] `HomeView.vue`
-  - [ ] 智能问答入口
-  - [ ] 局势分析入口
-- [ ] 实现智能问答页面
-  - [ ] `ChatView.vue`
-  - [ ] `ChatPanel`
-  - [ ] `SourceList`
-  - [ ] `FeedbackButtons`
-- [ ] 实现局势分析页面
-  - [ ] `SituationAnalysisView.vue`
-  - [ ] `SituationForm`
-  - [ ] `AnalysisResult`
-  - [ ] `MatchedRuleList`
-  - [ ] `SourceList`
+- [x] 创建 `strategywiki-frontend` Vue 3 工程
+  - [x] Vite
+  - [x] Element Plus
+  - [x] Tailwind CSS
+  - [x] Axios
+  - [x] markdown-it
+- [x] 实现前端基础结构
+  - [x] 路由
+  - [x] API 封装
+  - [x] SSE 客户端封装
+  - [x] 全局样式
+- [x] 实现首页
+  - [x] `HomeView.vue`
+  - [x] 智能问答入口
+  - [x] 局势分析入口
+- [x] 实现智能问答页面
+  - [x] `ChatView.vue`
+  - [x] `ChatPanel`
+  - [x] `SourceList`
+  - [x] `FeedbackButtons`
+- [x] 实现局势分析页面
+  - [x] `SituationAnalysisView.vue`
+  - [x] `SituationForm`
+  - [x] `AnalysisResult`
+  - [x] `MatchedRuleList`
+  - [x] `SourceList`
 
 ## 9. 测试与验证
 

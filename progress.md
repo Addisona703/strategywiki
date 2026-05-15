@@ -62,3 +62,17 @@
 - Added feedback service tests for success, missing message, and rejecting feedback on user messages.
 - Added feedback DTO validation tests for allowed ratings, invalid ratings, long comments, and missing message id.
 - Verification: `mvn test` completed successfully with 14 tests passing.
+
+## 2026-05-15 Task 8
+
+- Started Task 8: frontend engineering.
+- Attempted to run the `ui-ux-pro-max` design-system helper, but the installed skill `scripts` entry points to a missing relative path. Used the skill's design, accessibility, responsive, and form guidance manually.
+- Created `strategywiki-frontend` with Vue 3, Vite, Element Plus, Tailwind CSS, Axios, markdown-it, and Vue Router.
+- Added frontend routing, API response unwrapping, `POST /api/chat`, `GET /api/chat/stream` EventSource client, `POST /api/situation/analyze`, and `POST /api/feedback` wrappers.
+- Implemented the home view, smart Q&A workspace, situation analysis workspace, source list, feedback controls, matched-rule list, markdown rendering, and structured analysis result components.
+- Reused the existing strategy map image as a first-viewport visual asset through `public/strategy-map.png`.
+- Verification: first `npm.cmd install` failed because npm tried to write the default user cache outside the workspace; retried successfully with `npm.cmd install --cache .npm-cache`.
+- Verification: first frontend build failed due a missing TypeScript `@` path alias and an unavailable Element Plus `Shield` icon; fixed with `tsconfig` paths and `Lock` icon.
+- Verification: `npm.cmd run build` completed successfully. Vite reported large chunk warnings from Element Plus, but the build succeeded.
+- Verification: started Vite through a persistent Node process and confirmed `http://127.0.0.1:5173` returns HTTP 200.
+- Browser plugin note: the in-app browser runtime setup timed out twice while initializing, so visual browser verification could not be completed in this session.

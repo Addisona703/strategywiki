@@ -96,3 +96,15 @@
   - `前期怎么防阿兹特克？`
 - Manual situation analysis smoke test returned `code=0`, an assistant message id, 5 matched rules, and 5 sources for `德国，科技胜利，45 回合，4 城，山脉和丘陵，邻居阿兹特克，威胁高。`
 - Updated `TASK_PLAN.md` to mark Task 9 complete.
+
+## 2026-05-15 Task 10
+
+- Started Task 10: documentation and delivery materials.
+- Read `TASK_PLAN.md`, `progress.md`, `findings.md`, PRD, technical design, backend configuration, frontend package metadata, Docker Compose, DTOs, controllers, and API response models.
+- Marked README work as the active Task 10 item.
+- Added `README.md` with project overview, tech stack, startup steps, environment variables, demo data, endpoints, verification commands, and delivery material links.
+- Added delivery docs under `docs/`: architecture, API reference, resume text, interview script, screenshot notes, and V0.1 delivery checklist.
+- Verification: `mvn test` completed successfully with 24 tests run, 0 failures, 0 errors, and 4 integration tests skipped by default.
+- Verification: `npm.cmd run build` completed successfully. Vite/Rollup reported existing large chunk and third-party pure annotation warnings, but the production build succeeded.
+- Screenshot note: local frontend returned HTTP 200 at `http://127.0.0.1:5173`, but no usable Playwright/browser runtime was available in the current tool environment. `docs/SCREENSHOTS.md` records the screenshot checklist, existing image asset, and verified smoke-test evidence.
+- Updated `TASK_PLAN.md` to mark Task 10 complete.

@@ -46,3 +46,9 @@
 - The original `wiki_chunk.embedding VECTOR(1536)` schema caused real ingestion to fail with pgvector error `expected 1536 dimensions, not 1024`.
 - Existing Flyway migrations must not be edited after they have been applied. The initial attempted V1 edit caused checksum mismatch; the correct fix is a new V5 migration that clears stale embeddings, alters the column to `VECTOR(1024)`, and rebuilds the HNSW index.
 - Integration tests should keep using mocked AI clients for deterministic automation. Real provider calls are better covered by explicit manual smoke tests because they depend on network, credentials, model availability, and provider behavior.
+
+## 2026-05-15 Task 10
+
+- Delivery documentation should describe the active AI provider state accurately: the project keeps LangChain4j dependencies in `pom.xml`, while the currently active provider implementation is the adapter interface plus DashScope / DeepSeek HTTP-compatible clients.
+- The repository's `docker-compose.yml` database user/password is `strategywiki` / `strategywiki`, while `application.yml` defaults remain `postgres` / `123456`; README startup steps should tell local users to set `DB_USERNAME` and `DB_PASSWORD` when using the bundled Compose file.
+- Frontend local server was already reachable at `http://127.0.0.1:5173` during Task 10, but the available bundled Node runtime lacked a complete Playwright install, so actual browser screenshots could not be captured with the current toolset.

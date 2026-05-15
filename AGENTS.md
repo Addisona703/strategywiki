@@ -42,8 +42,8 @@ Backend:
 - Spring Boot 3.x
 - Spring Web
 - Spring Validation
-- Spring AI or LangChain4j
-- MyBatis-Plus or a similarly explicit persistence layer
+- LangChain4j
+- MyBatis-Plus as the default explicit persistence layer
 - PostgreSQL 16+
 - pgvector
 - Flyway
@@ -94,6 +94,8 @@ Recommended backend modules:
 - `ai` or `llm`: model provider abstraction for chat and embedding clients.
 
 Keep AI provider SDK usage behind adapter/service boundaries so business modules are not coupled to a vendor implementation.
+
+Use MyBatis-Plus for backend persistence. Basic CRUD should go through `BaseMapper` / Mapper classes; PostgreSQL-specific JSONB or pgvector queries should be implemented as Mapper custom SQL. Avoid adding raw `JdbcTemplate` repositories unless the user explicitly approves an exception.
 
 ## AI / RAG Design Rules
 
@@ -191,6 +193,20 @@ Prefer this order:
 8. Frontend pages for home, chat, and situation analysis.
 9. SSE, retrieval logs, feedback.
 10. README, demo data, screenshots, and resume/interview notes.
+
+## Task Tracking Rules
+
+Maintain the project task plan in `TASK_PLAN.md`.
+
+Task status rules:
+
+- Use `[x]` for completed tasks.
+- Use `[ ]` for tasks that have not started.
+- Prefix the active task text with `进行中：` while it is being worked on.
+- Update `TASK_PLAN.md` immediately when a task is completed.
+- For large work items, keep a parent task with focused subtasks instead of a long flat task list.
+- Do not mark every task complete at the end of a long effort; update task status incrementally as work progresses.
+- After each large task is completed and verified, create a Git commit that records the completed task scope.
 
 ## Testing Expectations
 

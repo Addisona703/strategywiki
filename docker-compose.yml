@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: strategywiki-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: strategywiki
+      POSTGRES_USER: strategywiki
+      POSTGRES_PASSWORD: strategywiki
+      TZ: Asia/Hong_Kong
+    ports:
+      - "5432:5432"
+    volumes:
+      - strategywiki_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strategywiki -d strategywiki"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  strategywiki_postgres_data:

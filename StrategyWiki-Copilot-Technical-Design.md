@@ -36,6 +36,7 @@
 | Spring Validation | 3.x | 参数校验 |
 | LangChain4j | 最新稳定版 | 大模型调用、Embedding、RAG 编排 |
 | PostgreSQL | 16+ | 业务数据库 |
+| MyBatis-Plus | 3.5.x Spring Boot 3 Starter | 显式持久层、基础 CRUD、自定义 pgvector SQL |
 | pgvector | 与 PostgreSQL 匹配 | 向量存储和相似度检索 |
 | Flyway | 10+ | 数据库 Migration |
 | Lombok | 最新稳定版 | 简化实体和 DTO |
@@ -85,6 +86,8 @@ Embedding Model：优先 DashScope Embedding；后续可切换 OpenAI / BGE
 ```
 
 LangChain4j 作为第一版 AI 集成框架。业务模块不直接依赖模型厂商 SDK，而是通过 Chat Model、Embedding Model 适配层接入 DashScope、DeepSeek 或后续其他模型。
+
+持久层默认使用 MyBatis-Plus。普通表的基础 CRUD 使用 `BaseMapper` / Mapper 类，涉及 PostgreSQL JSONB、pgvector `<=>` 相似度排序、`::vector` 类型转换等数据库特有能力时，使用 Mapper 自定义 SQL，不在 Service 中直接编写 JDBC 访问逻辑。
 
 ## 3. 总体架构
 

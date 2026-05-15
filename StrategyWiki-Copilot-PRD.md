@@ -463,10 +463,10 @@ rag:
 
 ### 后端
 
-- Java 17 / Java 21。
+- Java 21。
 - Spring Boot 3。
 - Spring AI 或 LangChain4j。
-- MyBatis-Plus 或 Spring Data JPA。
+- MyBatis-Plus，作为默认持久层框架。
 - PostgreSQL。
 - pgvector。
 - Flyway Migration。

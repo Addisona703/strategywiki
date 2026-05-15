@@ -1,7 +1,7 @@
-import type { SourceInfo } from './types'
+import type { AiModelInfo, SourceInfo } from './types'
 
 export interface ChatStreamHandlers {
-  onMeta?: (meta: { sessionId: string; messageId: number }) => void
+  onMeta?: (meta: { sessionId: string; messageId: number; chatModel: AiModelInfo; embeddingModel: AiModelInfo }) => void
   onAnswer?: (answer: string) => void
   onSources?: (sources: SourceInfo[]) => void
   onError?: (message: string) => void

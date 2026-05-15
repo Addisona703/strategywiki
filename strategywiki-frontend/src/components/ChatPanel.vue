@@ -4,9 +4,10 @@ import { Connection, Promotion, Refresh, Search } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { openChatStream } from '@/api/stream'
 import { postChat } from '@/api/client'
-import type { ChatResponse, SourceInfo } from '@/api/types'
+import type { AiModelInfo, ChatResponse, SourceInfo } from '@/api/types'
 import MarkdownBlock from './MarkdownBlock.vue'
 import FeedbackButtons from './FeedbackButtons.vue'
+import ModelTrace from './ModelTrace.vue'
 
 const emit = defineEmits<{
   sources: [sources: SourceInfo[]]
@@ -15,6 +16,8 @@ const emit = defineEmits<{
 const question = ref('德国适合走科技胜利吗？')
 const sessionId = ref<string>()
 const messageId = ref<number>()
+const chatModel = ref<AiModelInfo>()
+const embeddingModel = ref<AiModelInfo>()
 const answer = ref('')
 const loading = ref(false)
 const streamMode = ref(true)
@@ -42,6 +45,8 @@ async function submit() {
       onMeta: (meta) => {
         sessionId.value = meta.sessionId
         messageId.value = meta.messageId
+        chatModel.value = meta.chatModel
+        embeddingModel.value = meta.embeddingModel
       },
       onAnswer: (value) => {
         answer.value = value
@@ -62,6 +67,8 @@ async function submit() {
     const response: ChatResponse = await postChat({ sessionId: sessionId.value, message: text })
     sessionId.value = response.sessionId
     messageId.value = response.messageId
+    chatModel.value = response.chatModel
+    embeddingModel.value = response.embeddingModel
     answer.value = response.answer
     emit('sources', response.sources)
   } catch (error) {
@@ -78,6 +85,8 @@ function pickSample(text: string) {
 function resetChat() {
   sessionId.value = undefined
   messageId.value = undefined
+  chatModel.value = undefined
+  embeddingModel.value = undefined
   answer.value = ''
   emit('sources', [])
 }
@@ -127,6 +136,8 @@ function resetChat() {
         发送问题
       </el-button>
     </div>
+
+    <ModelTrace :chat-model="chatModel" :embedding-model="embeddingModel" />
 
     <article class="answer-card">
       <div v-if="loading && !answer" class="skeleton-lines" aria-label="正在生成回答">

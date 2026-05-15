@@ -381,6 +381,27 @@ textarea {
   gap: 8px;
 }
 
+.model-trace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.model-trace span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  gap: 6px;
+  border: 1px solid rgba(15, 94, 114, 0.18);
+  border-radius: 8px;
+  background: #eef6f4;
+  color: #0f5e72;
+  font-size: 13px;
+  font-weight: 750;
+  padding: 7px 10px;
+}
+
 .panel-title {
   gap: 8px;
   margin-bottom: 16px;

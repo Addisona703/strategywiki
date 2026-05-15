@@ -3,6 +3,7 @@ package com.strategywiki.copilot.chat;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.strategywiki.copilot.ai.ChatModelClient;
+import com.strategywiki.copilot.ai.model.AiModelInfo;
 import com.strategywiki.copilot.ai.model.ChatMessage;
 import com.strategywiki.copilot.ai.model.ChatResult;
 import com.strategywiki.copilot.chat.dto.ChatRequest;
@@ -74,7 +75,14 @@ public class ChatService {
                 System.currentTimeMillis() - startedAt
         );
 
-        return new ChatResponse(sessionId, assistantMessageId, result.content(), rag.sources());
+        return new ChatResponse(
+                sessionId,
+                assistantMessageId,
+                result.content(),
+                new AiModelInfo(result.provider(), result.model()),
+                rag.embeddingModel(),
+                rag.sources()
+        );
     }
 
     private String toMetadataJson(String provider, String model) {

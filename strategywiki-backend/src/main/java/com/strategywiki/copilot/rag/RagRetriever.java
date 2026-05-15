@@ -1,6 +1,8 @@
 package com.strategywiki.copilot.rag;
 
 import com.strategywiki.copilot.ai.EmbeddingModelClient;
+import com.strategywiki.copilot.ai.model.AiModelInfo;
+import com.strategywiki.copilot.ai.model.EmbeddingResult;
 import com.strategywiki.copilot.common.properties.RagProperties;
 import com.strategywiki.copilot.knowledge.VectorLiteralFormatter;
 import com.strategywiki.copilot.knowledge.mapper.WikiChunkMapper;
@@ -36,7 +38,8 @@ public class RagRetriever {
     }
 
     public RagSearchResponse search(String query) {
-        List<Double> queryVector = embeddingModelClient.embed(query).vector();
+        EmbeddingResult embedding = embeddingModelClient.embed(query);
+        List<Double> queryVector = embedding.vector();
         List<RetrievedChunk> chunks = chunkMapper.searchByVector(
                 vectorLiteralFormatter.format(queryVector),
                 ragProperties.topK()
@@ -46,7 +49,8 @@ public class RagRetriever {
                 query,
                 trimmedChunks,
                 sourceFormatter.toSources(trimmedChunks),
-                sourceFormatter.toPromptContext(trimmedChunks)
+                sourceFormatter.toPromptContext(trimmedChunks),
+                new AiModelInfo(embedding.provider(), embedding.model())
         );
     }
 }

@@ -2,6 +2,7 @@
 import { Compass, Warning, List, Cpu, OfficeBuilding, Lock } from '@element-plus/icons-vue'
 import type { SituationAnalyzeResponse } from '@/api/types'
 import MarkdownBlock from './MarkdownBlock.vue'
+import ModelTrace from './ModelTrace.vue'
 
 defineProps<{
   result: SituationAnalyzeResponse | null
@@ -23,6 +24,8 @@ const sections = [
         <el-icon><Compass /></el-icon>
         <strong>{{ result.summary }}</strong>
       </div>
+
+      <ModelTrace :chat-model="result.chatModel" :embedding-model="result.embeddingModel" />
 
       <div class="recommendation-grid">
         <article v-for="section in sections" :key="section.key" class="recommendation-card">

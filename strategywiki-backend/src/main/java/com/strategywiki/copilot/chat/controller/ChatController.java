@@ -48,7 +48,9 @@ public class ChatController {
                 ChatResponse response = chatService.chat(new ChatRequest(sessionId, message));
                 send(emitter, "meta", Map.of(
                         "sessionId", response.sessionId(),
-                        "messageId", response.messageId()
+                        "messageId", response.messageId(),
+                        "chatModel", response.chatModel(),
+                        "embeddingModel", response.embeddingModel()
                 ));
                 send(emitter, "answer", response.answer());
                 send(emitter, "sources", response.sources());

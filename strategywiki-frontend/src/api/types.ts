@@ -13,10 +13,17 @@ export interface SourceInfo {
   score: number
 }
 
+export interface AiModelInfo {
+  provider: string
+  model: string
+}
+
 export interface ChatResponse {
   sessionId: string
   messageId: number
   answer: string
+  chatModel: AiModelInfo
+  embeddingModel: AiModelInfo
   sources: SourceInfo[]
 }
 
@@ -56,6 +63,8 @@ export interface SituationAnalyzeResponse {
   militarySuggestions: string[]
   risks: string[]
   answer: string
+  chatModel: AiModelInfo
+  embeddingModel: AiModelInfo
   matchedRules: MatchedRuleInfo[]
   sources: SourceInfo[]
 }

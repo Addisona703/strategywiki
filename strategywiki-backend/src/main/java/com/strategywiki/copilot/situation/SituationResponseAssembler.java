@@ -1,5 +1,6 @@
 package com.strategywiki.copilot.situation;
 
+import com.strategywiki.copilot.ai.model.AiModelInfo;
 import com.strategywiki.copilot.rag.model.SourceInfo;
 import com.strategywiki.copilot.rule.model.MatchedRule;
 import com.strategywiki.copilot.rule.model.SituationFacts;
@@ -17,6 +18,8 @@ public class SituationResponseAssembler {
             SituationFacts facts,
             List<MatchedRule> matchedRules,
             String answer,
+            AiModelInfo chatModel,
+            AiModelInfo embeddingModel,
             List<SourceInfo> sources
     ) {
         return new SituationAnalyzeResponse(
@@ -29,6 +32,8 @@ public class SituationResponseAssembler {
                 filterRecommendations(matchedRules, "防御", "远程单位", "城防", "军事", "侦察"),
                 risks(matchedRules),
                 answer,
+                chatModel,
+                embeddingModel,
                 matchedRules.stream().map(this::toInfo).toList(),
                 sources
         );

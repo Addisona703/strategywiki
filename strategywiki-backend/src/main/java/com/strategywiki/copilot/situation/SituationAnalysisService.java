@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.strategywiki.copilot.ai.ChatModelClient;
 import com.strategywiki.copilot.ai.model.ChatMessage;
 import com.strategywiki.copilot.ai.model.ChatResult;
+import com.strategywiki.copilot.ai.model.AiModelInfo;
 import com.strategywiki.copilot.chat.ChatSessionService;
 import com.strategywiki.copilot.common.properties.RagProperties;
 import com.strategywiki.copilot.log.RetrievalLogService;
@@ -102,6 +103,8 @@ public class SituationAnalysisService {
                 facts,
                 matchedRules,
                 result.content(),
+                new AiModelInfo(result.provider(), result.model()),
+                rag.embeddingModel(),
                 rag.sources()
         );
     }

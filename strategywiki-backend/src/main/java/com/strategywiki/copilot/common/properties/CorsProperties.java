@@ -13,7 +13,14 @@ public record CorsProperties(
 ) {
 
     public CorsProperties {
-        allowedOrigins = allowedOrigins == null ? List.of("http://localhost:5173") : allowedOrigins;
+        allowedOrigins = allowedOrigins == null
+                ? List.of(
+                        "http://localhost:5173",
+                        "http://127.0.0.1:5173",
+                        "http://localhost:5174",
+                        "http://127.0.0.1:5174"
+                )
+                : allowedOrigins;
         allowedMethods = allowedMethods == null ? List.of("GET", "POST", "PUT", "DELETE", "OPTIONS") : allowedMethods;
         allowedHeaders = allowedHeaders == null ? List.of("*") : allowedHeaders;
         allowCredentials = allowCredentials == null ? true : allowCredentials;

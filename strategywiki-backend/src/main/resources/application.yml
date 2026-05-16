@@ -29,6 +29,9 @@ strategywiki:
   cors:
     allowed-origins:
       - ${FRONTEND_ORIGIN:http://localhost:5173}
+      - ${FRONTEND_ORIGIN_127:http://127.0.0.1:5173}
+      - ${FRONTEND_ORIGIN_ALT:http://localhost:5174}
+      - ${FRONTEND_ORIGIN_127_ALT:http://127.0.0.1:5174}
     allowed-methods:
       - GET
       - POST

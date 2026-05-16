@@ -96,8 +96,8 @@ function resetChat() {
   <section class="chat-panel">
     <div class="tool-header">
       <div>
-        <p class="eyebrow">Smart Q&amp;A</p>
-        <h1>智能问答</h1>
+        <p class="eyebrow">Royal Advisor</p>
+        <h1>皇家顾问 · 智能问答</h1>
       </div>
       <div class="toolbar-actions">
         <el-switch
@@ -120,6 +120,11 @@ function resetChat() {
       </button>
     </div>
 
+    <article class="advisor-intro">
+      <span class="advisor-avatar">SW</span>
+      <p>陛下，欢迎回到帝国议事厅。请下达问题，我会先检索知识库卷宗，再给出可追溯的策略建议。</p>
+    </article>
+
     <el-input
       v-model="question"
       type="textarea"
@@ -127,13 +132,13 @@ function resetChat() {
       maxlength="1000"
       show-word-limit
       resize="none"
-      placeholder="输入一个策略游戏问题"
+      placeholder="向顾问下达指令... 例如：我是文明新手，这个游戏怎么玩？"
       @keydown.ctrl.enter.prevent="submit"
     />
 
     <div class="submit-row">
       <el-button type="primary" size="large" :icon="Promotion" :loading="loading" :disabled="!canSubmit" @click="submit">
-        发送问题
+        发送指令
       </el-button>
     </div>
 
@@ -145,7 +150,7 @@ function resetChat() {
         <span />
         <span />
       </div>
-      <MarkdownBlock v-else-if="answer" :content="answer" />
+      <MarkdownBlock v-else-if="answer" :content="answer" typewriter :typewriter-speed="14" />
       <div v-else class="empty-state compact">
         <h2>等待你的问题</h2>
         <p>适合问新手入门、机制解释、文明打法和路线取舍。</p>

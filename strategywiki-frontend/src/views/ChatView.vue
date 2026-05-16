@@ -9,7 +9,9 @@ const sources = ref<SourceInfo[]>([])
 
 <template>
   <div class="workspace-page">
-    <ChatPanel @sources="sources = $event" />
+    <div class="workspace-main">
+      <ChatPanel @sources="sources = $event" />
+    </div>
     <SourceList :sources="sources" />
   </div>
 </template>

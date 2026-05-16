@@ -67,8 +67,8 @@ function resetDemo() {
   <section class="form-panel">
     <div class="tool-header">
       <div>
-        <p class="eyebrow">Situation</p>
-        <h1>局势分析</h1>
+        <p class="eyebrow">Imperial Almanac</p>
+        <h1>呈报疆域情报</h1>
       </div>
       <el-tooltip content="恢复演示局势" placement="bottom">
         <el-button :icon="Refresh" circle aria-label="恢复演示局势" @click="resetDemo" />
@@ -122,7 +122,7 @@ function resetDemo() {
       </el-form-item>
 
       <el-button type="primary" size="large" :icon="Promotion" :loading="loading" @click="submit">
-        生成局势分析
+        开启局势推演
       </el-button>
     </el-form>
   </section>

@@ -20,6 +20,10 @@ const sections = [
 <template>
   <section class="analysis-panel">
     <div v-if="result" class="analysis-content">
+      <div class="panel-title result-title">
+        <el-icon><Compass /></el-icon>
+        <h2>皇家推演密报</h2>
+      </div>
       <div class="summary-strip">
         <el-icon><Compass /></el-icon>
         <strong>{{ result.summary }}</strong>
@@ -42,12 +46,12 @@ const sections = [
 
       <div class="answer-block">
         <h2>完整分析</h2>
-        <MarkdownBlock :content="result.answer" />
+        <MarkdownBlock :content="result.answer" typewriter :typewriter-speed="12" />
       </div>
     </div>
     <div v-else class="empty-state">
-      <h2>提交局势后，这里会生成行动计划</h2>
-      <p>系统会先命中确定性策略规则，再结合攻略片段生成分析。</p>
+      <h2>AWAITING INTELLIGENCE</h2>
+      <p>在左侧呈报情报，顾问将在此展示帝国发展方略。</p>
     </div>
   </section>
 </template>
